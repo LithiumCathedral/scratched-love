@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratched.Love — ScratchyJack // Room 6, The Wire &amp; The Commissary</title>
+  <meta name="description" content="Late-night vocal specimens, pulp noir dispatches, holographic stickers, Tyvek stationery, ritual apothecary goods, and 18+ audio dossiers authored by ScratchyJack." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://scratched.love/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Scratched.Love",
+    "url": "https://scratched.love/",
+    "author": { "@type": "Person", "name": "ScratchyJack" },
+    "description": "Pulp noir audio transmissions, daily field dispatches, stationery, stickers, ritual curio goods, and 18+ monographs."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-abyss: #04070d;
+      --bg-void: #080f1a;
+      --bg-smoke: #0f1b2d;
+      --bg-card: #122036;
+      --ember: #e85d1a;
+      --ember-hot: #ff7733;
+      --ember-glow: rgba(232, 93, 26, 0.28);
+      --ember-border: rgba(232, 93, 26, 0.55);
+      --velvet: #1e3a5f;
+      --velvet-glow: rgba(30, 58, 95, 0.5);
+      --ash: #f2ece4;
+      --smoke-text: #9fb0c7;
+      --dim: #64768f;
+      --serif: Georgia, 'Times New Roman', Times, serif;
+      --mono: 'Courier New', Courier, monospace;
+      --display: Impact, 'Arial Narrow Bold', 'Haettenschweiler', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: var(--bg-abyss); scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 8%, var(--ember-glow), transparent 42%),
+        radial-gradient(circle at 12% 52%, var(--velvet-glow), transparent 50%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-abyss) 100%);
+      color: var(--ash);
+      font-family: var(--serif);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Analog film grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Venetian blind shadow header bar */
+    .blinds {
+      height: 20px;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(232, 93, 26, 0.32) 0px,
+        rgba(232, 93, 26, 0.32) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      border-bottom: 1px solid var(--ember-border);
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Navigation Shell */
+    header {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(159, 176, 199, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand { text-decoration: none; display: flex; flex-direction: column; }
+
+    .brand-main {
+      font-family: var(--display);
+      font-size: 2.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ash);
+      line-height: 1;
+      text-shadow: 0 0 22px rgba(232, 93, 26, 0.55);
+    }
+
+    .brand-main span { color: var(--ember); }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ember-hot);
+      margin-top: 0.25rem;
+    }
+
+    .room-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: rgba(15, 27, 45, 0.7);
+      border: 1px solid var(--velvet);
+      color: var(--smoke-text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.1rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--ember);
+      color: var(--ash);
+    }
+
+    .nav-btn.active {
+      background: var(--ember);
+      border-color: var(--ember-hot);
+      color: #060a10;
+      box-shadow: 0 0 20px rgba(232, 93, 26, 0.4);
+    }
+
+    /* Page / Room Containers */
+    .room { display: none; padding: 2.75rem 0 4rem; animation: fadeIn 0.28s ease; }
+    .room.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bold Pulp Typography & Buttons */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember-hot);
+      border: 1px solid var(--ember-border);
+      background: rgba(232, 93, 26, 0.12);
+      padding: 0.35rem 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--ember-hot);
+      box-shadow: 0 0 10px var(--ember-hot);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      color: var(--ash);
+      text-shadow: 2px 3px 0px rgba(0, 0, 0, 0.75);
+    }
+
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--ember-hot);
+      text-shadow: 0 0 28px rgba(232, 93, 26, 0.45);
+    }
+
+    .lead {
+      font-size: 1.18rem;
+      color: var(--smoke-text);
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+
+    .btn-hot {
+      background: var(--ember);
+      color: #060a10;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 1.6rem;
+      border: 1px solid var(--ember-hot);
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(232, 93, 26, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-hot:hover { background: var(--ember-hot); transform: translateY(-2px); }
+
+    .btn-cold {
+      background: rgba(15, 27, 45, 0.85);
+      color: var(--ash);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 1.5rem;
+      border: 1px solid var(--velvet);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-cold:hover { border-color: var(--ember); color: var(--ember-hot); }
+
+    .sec-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--velvet);
+      padding-bottom: 0.65rem;
+      margin: 2.5rem 0 1.5rem;
+    }
+
+    .sec-bar h2 {
+      font-family: var(--display);
+      font-size: 1.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .sec-bar span {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember-hot);
+    }
+
+    /* ROOM 1: LOBBY SPLIT & TELEMETRY DATA VIZ */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 760px) {
+      .lobby-grid { grid-template-columns: 1.3fr 1fr; }
+    }
+
+    .pulp-box {
+      background: linear-gradient(155deg, var(--bg-card) 0%, #09111e 100%);
+      border: 1px solid var(--velvet);
+      border-left: 4px solid var(--ember);
+      padding: 1.75rem;
+    }
+
+    .pulp-box h3 {
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      color: var(--ash);
+    }
+
+    .pulp-box p { color: var(--smoke-text); margin-bottom: 1rem; font-size: 0.98rem; }
+
+    /* Pure CSS Data Viz Component */
+    .viz-panel {
+      background: #060b13;
+      border: 1px solid var(--ember-border);
+      padding: 1.5rem;
+      font-family: var(--mono);
+    }
+
+    .viz-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ember-hot);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .bar-row { margin-bottom: 0.9rem; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--smoke-text);
+      margin-bottom: 0.3rem;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #101d30;
+      border: 1px solid var(--velvet);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--velvet) 0%, var(--ember) 100%);
+    }
+
+    /* ROOM 2: THE WIRE (DAILY APPENDABLE FEED) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tag-btn {
+      background: #0a1320;
+      border: 1px solid var(--velvet);
+      color: var(--smoke-text);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+    }
+
+    .tag-btn.active, .tag-btn:hover {
+      border-color: var(--ember);
+      color: var(--ember-hot);
+      background: rgba(232, 93, 26, 0.12);
+    }
+
+    .wire-stream { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .wire-post {
+      background: linear-gradient(160deg, var(--bg-smoke) 0%, #080f1a 100%);
+      border: 1px solid var(--velvet);
+      padding: 1.65rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .wire-post:hover { border-color: var(--ember-border); }
+
+    .wire-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ember-hot);
+      margin-bottom: 0.65rem;
+    }
+
+    .wire-post h3 {
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+      color: var(--ash);
+    }
+
+    .wire-post p { color: var(--smoke-text); font-size: 0.98rem; margin-bottom: 1rem; }
+
+    .wire-link {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ember-hot);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ember-border);
+      padding-bottom: 2px;
+    }
+
+    .wire-link:hover { color: var(--ash); border-color: var(--ash); }
+
+    /* ROOM 3: THE COMMISSARY (STICKERS, STATIONERY, SEXY STUFF) */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .sku-card {
+      background: linear-gradient(165deg, var(--bg-card) 0%, #070d17 100%);
+      border: 1px solid var(--velvet);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .sku-card.hot {
+      border-color: var(--ember-border);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(232, 93, 26, 0.18), transparent 55%),
+        linear-gradient(165deg, #16263f 0%, #080f1a 100%);
+    }
+
+    .sku-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--smoke-text);
+      margin-bottom: 0.85rem;
+    }
+
+    .sku-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ember-hot);
+    }
+
+    .sku-card h3 {
+      font-size: 1.32rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+      color: var(--ash);
+    }
+
+    .sku-card p { font-size: 0.94rem; color: var(--smoke-text); margin-bottom: 1.15rem; }
+
+    .sku-specs {
+      list-style: none;
+      border-top: 1px solid rgba(159, 176, 199, 0.14);
+      padding-top: 0.85rem;
+      margin-bottom: 1.35rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ash);
+    }
+
+    .sku-specs li { padding-left: 1rem; position: relative; margin-bottom: 0.4rem; }
+    .sku-specs li::before { content: "›"; position: absolute; left: 0; color: var(--ember); font-weight: 700; }
+
+    .sku-btn {
+      display: block;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem;
+      border: 1px solid var(--ember-border);
+      color: var(--ember-hot);
+      background: rgba(232, 93, 26, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .sku-card.hot .sku-btn, .sku-btn:hover {
+      background: var(--ember);
+      color: #060a10;
+    }
+
+    /* Compliance & Apothecary Disclaimer Box */
+    .disclaimer-box {
+      background: rgba(10, 17, 29, 0.85);
+      border: 1px solid var(--velvet);
+      border-left: 3px solid var(--ember);
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--smoke-text);
+      line-height: 1.65;
+    }
+
+    .disclaimer-box strong { color: var(--ember-hot); }
+
+    /* 18+ Age Gate Modal */
+    .age-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 7, 13, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .age-dialog {
+      max-width: 440px;
+      width: 100%;
+      background: var(--bg-smoke);
+      border: 1px solid var(--ember-border);
+      border-left: 4px solid var(--ember);
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .age-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember-hot);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    .age-dialog h2 {
+      font-family: var(--display);
+      font-size: 1.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-bottom: 0.85rem;
+    }
+
+    .age-dialog p {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: var(--smoke-text);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .age-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid rgba(159, 176, 199, 0.16);
+      padding: 2rem 0 3rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer a { color: var(--smoke-text); text-decoration: none; }
+    footer a:hover { color: var(--ember-hot); }
+  </style>
+</head>
+<body>
+  <div class="blinds" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <a href="#lobby" class="brand" onclick="switchRoom('lobby')">
+        <span class="brand-main">Scratched<span>.</span>Love</span>
+        <span class="brand-sub">// ScratchyJack &middot; Room 6 Broadcast</span>
+      </a>
+
+      <nav class="room-nav" aria-label="Site Rooms">
+        <button class="nav-btn active" data-room="lobby" onclick="switchRoom('lobby')">01. Room 6 (Tour)</button>
+        <button class="nav-btn" data-room="wire" onclick="switchRoom('wire')">02. The Wire (Feed)</button>
+        <button class="nav-btn" data-room="commissary" onclick="switchRoom('commissary')">03. Commissary (Shop)</button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         ROOM 1: LOBBY (SHOW THEM AROUND)
+         ========================================================= -->
+    <main id="lobby" class="room active">
+      <div class="kicker">
+        <span class="dot" aria-hidden="true"></span>
+        <span>01:14 AM // Sodium-Vapor Frequency Active</span>
+      </div>
+
+      <h1>Smoke, static, and <em>velvet</em> after midnight.</h1>
+      <p class="lead">
+        Welcome to <strong>Scratched.Love</strong>—the late-night pulp studio of <strong>ScratchyJack</strong>. Step through three doors: tour the signal chain here, read daily uncut dispatches and syncs on <strong>The Wire</strong>, or pick up holographic vinyls, Tyvek notebooks, ritual curio sachets, and 18+ vocal specimens in <strong>The Commissary</strong>.
+      </p>
+
+      <div class="cta-row">
+        <button class="btn-hot" onclick="switchRoom('wire')">Read Today’s Wire →</button>
+        <button class="btn-cold" onclick="switchRoom('commissary')">Enter The Commissary →</button>
+      </div>
+
+      <div class="sec-bar">
+        <h2>Inside Room 6</h2>
+        <span>Three Doors // One Signal</span>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="pulp-box">
+          <h3>Who is ScratchyJack?</h3>
+          <p>
+            Two inches from the microphone diaphragm at 3 AM. ScratchyJack documents what happens when polished performance breaks down—capturing glottal fractures, close-mic breath cadence, pulp-noir confessionals, and tactile analog artifacts.
+          </p>
+          <p>
+            Every release lives at the intersection of <strong>burnt sodium-vapor orange</strong> and <strong>midnight velvet blue</strong>: physical vinyl stickers, stitched Tyvek field books, NTAG215 tap cards, ritual botanicals, and raw unedited audio dossiers.
+          </p>
+          <a href="https://merrily333.substack.com" target="_blank" rel="noopener" class="wire-link">Sync via Substack Dispatch →</a>
+        </div>
+
+        <!-- Embedded Pure-CSS Data Viz Panel -->
+        <aside class="viz-panel" aria-label="Signal Telemetry">
+          <span class="viz-title">// Archive Telemetry &amp; Cadence Index</span>
+
+          <div class="bar-row">
+            <div class="bar-label"><span>Close-Mic Vocal &amp; 18+ Audio</span><span>42%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 42%;"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label"><span>Pulp Noir &amp; Autoethnography</span><span>28%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 28%;"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label"><span>Sunland Vinyls &amp; LITERATI Goods</span><span>18%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 18%;"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label"><span>NTAG215 NFC &amp; Apothecary Drops</span><span>12%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 12%;"></div></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>// PROTOCOL &amp; BOUNDARY NOTICE:</strong> Scratched.Love explores adult themes, pulp noir erotics, and ritual apothecary curiosities intended strictly for visitors 18 years of age or older. All botanical oils, resins, candles, and sachets are sold exclusively as aromatic and ritual curio objects—not for medical, therapeutic, or internal use.
+      </div>
+    </main>
+
+    <!-- =========================================================
+         ROOM 2: THE WIRE (DAILY CONTENT, SHARES, SYNCS & DATA VIZ)
+         ========================================================= -->
+    <section id="wire" class="room" aria-label="The Wire Feed">
+      <div class="kicker">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Daily Dispatches // Cross-Platform Syncs</span>
+      </div>
+
+      <h1>The <em>Tape</em> Wire.</h1>
+      <p class="lead">
+        Fresh copy, late-night audio fragments, Substack cross-posts, and acoustic data telemetry appended daily. Filter by frequency below.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter Wire Posts">
+        <button class="tag-btn active" onclick="filterWire('all', this)">All Signals</button>
+        <button class="tag-btn" onclick="filterWire('audio', this)">Audio / Voice</button>
+        <button class="tag-btn" onclick="filterWire('pulp', this)">Pulp &amp; Notes</button>
+        <button class="tag-btn" onclick="filterWire('sync', this)">External Syncs</button>
+        <button class="tag-btn" onclick="filterWire('data', this)">Data Viz</button>
+      </div>
+
+      <div class="wire-stream" id="wire-stream">
+        <!-- DAILY APPEND SLOT: Paste new <article class="wire-post"> blocks directly below this line -->
+
+        <article class="wire-post" data-cat="audio">
+          <div class="wire-meta">
+            <span>2026.12.11 // Audio Specimen</span>
+            <span>02:40 Uncut</span>
+          </div>
+          <h3>Transmission #01: The Sodium-Vapor Motel</h3>
+          <p>
+            The neon outside is bleeding burnt orange through the blinds, turning the blue carpet into bruise-colored static. Listen to the half-second intake of breath right before the exhale—that’s where the heat lives.
+          </p>
+          <a href="#commissary" onclick="switchRoom('commissary')" class="wire-link">Unlock Full Tape ($1.08) →</a>
+        </article>
+
+        <article class="wire-post" data-cat="data">
+          <div class="wire-meta">
+            <span>2026.12.10 // Acoustic Data Viz</span>
+            <span>Cadence Study</span>
+          </div>
+          <h3>Glottal Fracture Density vs. Late-Night Fatigue</h3>
+          <p>
+            Mapping vocal fry and micro-pause duration across 14 unedited voice memos recorded between 11:00 PM and 2:30 AM. Studio polish flattens the curve; exhaustion sharpens the grain.
+          </p>
+          <svg viewBox="0 0 600 90" width="100%" height="90" style="background:#050911; border:1px solid #1e3a5f; margin-bottom:0.85rem;" role="img" aria-label="Waveform tension curve">
+            <polyline fill="none" stroke="#1e3a5f" stroke-width="2" points="0,70 60,65 120,68 180,55 240,60 300,45 360,50 420,30 480,38 540,20 600,25" />
+            <polyline fill="none" stroke="#e85d1a" stroke-width="2.5" points="0,75 50,60 95,72 150,40 210,66 275,22 330,58 395,18 460,48 525,14 600,32" />
+          </svg>
+          <a href="#commissary" onclick="switchRoom('commissary')" class="wire-link">Read Taxonomy Zine ($3.33) →</a>
+        </article>
+
+        <article class="wire-post" data-cat="sync">
+          <div class="wire-meta">
+            <span>2026.12.09 // Substack Sync</span>
+            <span>Serialized</span>
+          </div>
+          <h3>Fearless and Eyeless: Notes on Heteronymy</h3>
+          <p>
+            Why a mask tells more truth than a legal name. Cross-posted dispatch from the Substack desk exploring Kierkegaardian distance and somatic presence.
+          </p>
+          <a href="https://merrily333.substack.com" target="_blank" rel="noopener" class="wire-link">Read Full Dispatch on Substack →</a>
+        </article>
+
+        <article class="wire-post" data-cat="pulp">
+          <div class="wire-meta">
+            <span>2026.12.08 // Field Note</span>
+            <span>Room 6</span>
+          </div>
+          <h3>Why Smooth Voices Bore You to Death</h3>
+          <p>
+            Broadcast compression is a sedative. Desire lives in the aberration—the rasp at the end of a question, the hum of an air conditioner in an empty hallway, the unedited tape hiss.
+          </p>
+          <a href="#commissary" onclick="switchRoom('commissary')" class="wire-link">Browse Print Broadsides →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ROOM 3: THE COMMISSARY (STICKERS, STATIONERY & SEXY STUFF)
+         ========================================================= -->
+    <section id="commissary" class="room" aria-label="The Commissary Store">
+      <div class="kicker">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Physical Goods // Digital Vault // 18+ Drops</span>
+      </div>
+
+      <h1>The <em>Commissary</em>.</h1>
+      <p class="lead">
+        Tactile artifacts and late-night transmissions. Stock up on holographic vinyl stickers, waterproof Tyvek stationery, programmed NFC tap cards, witch-adjacent apothecary goods, and uncut 18+ audio dossiers.
+      </p>
+
+      <!-- CATEGORY A: SEXY STUFF & LATE-NIGHT AUDIO (18+) -->
+      <div class="sec-bar">
+        <h2>I. 18+ Audio Specimens &amp; Pulp Nocturnes</h2>
+        <span>Instant Digital Vault Delivery</span>
+      </div>
+
+      <div class="shelf-grid">
+        <article class="sku-card">
+          <div>
+            <div class="sku-head">
+              <span>Impulse // NFC Tap</span>
+              <span class="sku-price">$1.08</span>
+            </div>
+            <h3>Audio Specimen #01: Sodium-Vapor Motel</h3>
+            <p>
+              2 minutes and 40 seconds of unedited close-mic breath, midnight confession, and annotated pause scores.
+            </p>
+            <ul class="sku-specs">
+              <li>Uncompressed Close-Mic MP3</li>
+              <li>Annotated Breath Transcript</li>
+            </ul>
+          </div>
+          <a href="#YOUR_STRIPE_LINK_108" class="sku-btn" rel="noopener">Unlock Tape — $1.08</a>
+        </article>
+
+        <article class="sku-card hot">
+          <div>
+            <div class="sku-head">
+              <span>Zine Monograph // Vol. I</span>
+              <span class="sku-price">$3.33</span>
+            </div>
+            <h3>A Taxonomy of Fractures</h3>
+            <p>
+              750-word illustrated pulp monograph mapping seven vocal aberrations, paired with seven loopable field recordings.
+            </p>
+            <ul class="sku-specs">
+              <li>Smoky Orange &amp; Blue PDF Zine</li>
+              <li>7 Seamless Binaural Audio Loops</li>
+            </ul>
+          </div>
+          <a href="#YOUR_STRIPE_LINK_333" class="sku-btn" rel="noopener">Download Zine — $3.33</a>
+        </article>
+
+        <article class="sku-card hot">
+          <div>
+            <div class="sku-head">
+              <span>18+ Dossier // Uncut</span>
+              <span class="sku-price">$18.00</span>
+            </div>
+            <h3>Velvet Static: Uncut Nocturnes</h3>
+            <p>
+              Three full-length late-night binaural vocal studies, the uncensored motel pulp folio, and a private key to the next live broadcast.
+            </p>
+            <ul class="sku-specs">
+              <li>25 Min Binaural Suite (WAV/MP3)</li>
+              <li>Uncensored Pulp &amp; Erotica Folio</li>
+              <li>Private Live Stream Passkey</li>
+            </ul>
+          </div>
+          <a href="#YOUR_STRIPE_LINK_1800" class="sku-btn" rel="noopener">Claim Dossier — $18.00</a>
+        </article>
+      </div>
+
+      <!-- CATEGORY B: STICKERS, STATIONERY & APOTHECARY -->
+      <div class="sec-bar">
+        <h2>II. Stickers, Tyvek Stationery &amp; Ritual Curios</h2>
+        <span>SunlandStickers &times; LITERATI</span>
+      </div>
+
+      <div class="shelf-grid">
+        <article class="sku-card">
+          <div>
+            <div class="sku-head">
+              <span>SunlandStickers // Vinyl</span>
+              <span class="sku-price">$4.50</span>
+            </div>
+            <h3>Holographic Pulp &amp; Neon Vinyl Pack</h3>
+            <p>
+              Weatherproof die-cut holographic vinyl stickers featuring smoky sodium-vapor motifs, Room 6 key tags, and pop-art sigils.
+            </p>
+            <ul class="sku-specs">
+              <li>UV-Laminated Holographic Vinyl</li>
+              <li>Ships via SunlandStickers Etsy</li>
+            </ul>
+          </div>
+          <a href="https://www.etsy.com/shop/sunlandstickers" target="_blank" rel="noopener" class="sku-btn">Shop Vinyls on Etsy →</a>
+        </article>
+
+        <article class="sku-card">
+          <div>
+            <div class="sku-head">
+              <span>LITERATI Goods // Analog</span>
+              <span class="sku-price">$12.00</span>
+            </div>
+            <h3>Hand-Stitched Style 1443R Tyvek Field Book</h3>
+            <p>
+              Tear-proof, water-resistant soft-structure Tyvek notebook built for fountain pens, blackletter calligraphy, and 3 AM field notes.
+            </p>
+            <ul class="sku-specs">
+              <li>Hand-Painted / Stamped Tyvek Cover</li>
+              <li>Fountain-Pen Friendly Pocket Grid</li>
+            </ul>
+          </div>
+          <a href="#YOUR_SHOPIFY_OR_STRIPE_TYVEK_LINK" class="sku-btn" rel="noopener">Order Field Book — $12.00</a>
+        </article>
+
+        <article class="sku-card">
+          <div>
+            <div class="sku-head">
+              <span>Physical Key // NTAG215</span>
+              <span class="sku-price">$9.00</span>
+            </div>
+            <h3>Programmed Room 6 NFC Tap Card</h3>
+            <p>
+              Matte black &amp; burnt-orange physical NFC card pre-encoded to launch rotating late-night audio drops straight to your phone.
+            </p>
+            <ul class="sku-specs">
+              <li>NTAG215 Chip (Tap-to-Play Audio)</li>
+              <li>Includes Free Specimen #01 Unlock</li>
+            </ul>
+          </div>
+          <a href="#YOUR_SHOPIFY_OR_STRIPE_NFC_LINK" class="sku-btn" rel="noopener">Claim NFC Key — $9.00</a>
+        </article>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>// APOTHECARY &amp; CHECKOUT DISCLOSURE:</strong> All digital specimens and zines unlock immediately after checkout via an unlisted fulfillment page. Any botanical oils, sachets, or candles listed in The Commissary are intended strictly for external, aromatic, or ritual curio use; perform a skin patch test before topical application and keep away from open flames unattended. Strictly 18+.
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Scratched.Love // ScratchyJack &middot; SunlandStickers &middot; LITERATI (18+ Mature Themes Only)</span>
+      <span>
+        <a href="#lobby" onclick="switchRoom('lobby')">Room 6</a> &middot;
+        <a href="#wire" onclick="switchRoom('wire')">The Wire</a> &middot;
+        <a href="#commissary" onclick="switchRoom('commissary')">Commissary</a> &middot;
+        <a href="https://merrily333.substack.com" target="_blank" rel="noopener">Substack</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- 18+ Age Gate Modal (Triggers when entering #commissary) -->
+  <div id="age-modal" class="age-modal" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="age-dialog">
+      <span class="age-kicker">// Room 6 Protocol &middot; 18+ Verification</span>
+      <h2 id="age-title">Mature Themes &amp; Audio</h2>
+      <p>
+        The Commissary houses adult pulp fiction, close-mic vocal erotics, and ritual apothecary curiosities intended strictly for adults 18 years of age or older.
+      </p>
+      <div class="age-actions">
+        <button class="btn-hot" style="flex:1;" onclick="confirmAge()">I Am 18+ // Enter</button>
+        <button class="btn-cold" onclick="exitAgeGate()">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchRoom(roomId) {
+      document.querySelectorAll('.room').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(roomId) || document.getElementById('lobby');
+      const activeBtn = document.querySelector(`.nav-btn[data-room="${target.id}"]`);
+
+      target.classList.add('active');
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (window.location.hash !== '#' + target.id) {
+        history.replaceState(null, '', '#' + target.id);
+      }
+
+      if (target.id === 'commissary' && localStorage.getItem('scratched_age_verified') !== 'true') {
+        document.getElementById('age-modal').style.display = 'flex';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmAge() {
+      localStorage.setItem('scratched_age_verified', 'true');
+      document.getElementById('age-modal').style.display = 'none';
+    }
+
+    function exitAgeGate() {
+      document.getElementById('age-modal').style.display = 'none';
+      switchRoom('lobby');
+    }
+
+    function filterWire(cat, btn) {
+      document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.wire-post').forEach(post => {
+        post.style.display = (cat === 'all' || post.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['lobby', 'wire', 'commissary'].includes(hash)) {
+        switchRoom(hash);
+      }
+    });
+  </script>
+</body>
+</html>
