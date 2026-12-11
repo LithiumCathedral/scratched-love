@@ -22,9 +22,19 @@ Single-file static HTML storefront, daily dispatch wire, and audio archive autho
 
 ## Repository Structure
 
-```text
+~~~text
 /
 ├── index.html          # Unified 3-room static shell (#lobby, #wire, #commissary)
 ├── CNAME               # Custom domain pointer (scratched.love)
 ├── robots.txt          # Search engine crawl directives
 └── README.md           # Repository documentation
+~~~
+
+## Security & Fulfillment Guardrails
+
+- **Off-Repo Master Files** — Paid uncompressed audio stems (MP3/WAV) and PDF monographs are never stored in this public repository; they live in private cloud storage linked via unlisted `noindex` fulfillment pages.
+- **Client-Side Routing & Gate** — Hash routing (`#lobby`, `#wire`, `#commissary`) and the `18+` Commissary verification modal run in vanilla JavaScript with zero external dependencies.
+
+## Notices
+
+Scratched.Love explores mature themes, pulp noir fiction, and late-night vocal intimacy intended strictly for visitors **18 years of age or older**. Botanical oils, candles, and sachets are offered exclusively as aromatic and ritual curio objects—not for medical, therapeutic, or internal use.
